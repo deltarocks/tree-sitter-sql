@@ -1,6 +1,9 @@
 (object_reference
   name: (identifier) @type)
 
+(_
+  role: (identifier) @type)
+
 (invocation
   (object_reference
     name: (identifier) @function.call))
@@ -258,6 +261,26 @@
   (keyword_reset)
   (keyword_role)
   (keyword_current_role)
+  (keyword_grant)
+  (keyword_revoke)
+  (keyword_granted)
+  (keyword_privileges)
+  (keyword_usage)
+  (keyword_maintain)
+  (keyword_connect)
+  (keyword_routine)
+  (keyword_routines)
+  (keyword_functions)
+  (keyword_procedures)
+  (keyword_sequences)
+  (keyword_large)
+  (keyword_object)
+  (keyword_objects)
+  (keyword_parameter)
+  (keyword_domain)
+  (keyword_wrapper)
+  (keyword_server)
+  (keyword_system)
   (keyword_sequence)
   (keyword_start)
   (keyword_restart)
@@ -437,6 +460,7 @@
   "%"
   "^"
   ":="
+  "::"
   "="
   "<"
   "<="

@@ -1,0 +1,421 @@
+================================================================================
+Grant privilege on a table
+================================================================================
+
+GRANT SELECT ON names TO "user";
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select)))
+      (keyword_on)
+      (grant_objects
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant multiple privileges with explicit TABLE keyword
+================================================================================
+
+GRANT SELECT, INSERT, UPDATE ON TABLE public.users TO app_user;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select))
+        (grant_privilege
+          (keyword_insert))
+        (grant_privilege
+          (keyword_update)))
+      (keyword_on)
+      (grant_objects
+        (keyword_table)
+        (object_reference
+          (identifier)
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant all privileges on a database
+================================================================================
+
+GRANT ALL PRIVILEGES ON DATABASE mydb TO admin;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (keyword_all)
+        (keyword_privileges))
+      (keyword_on)
+      (grant_objects
+        (keyword_database)
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant column level privileges
+================================================================================
+
+GRANT SELECT (id, name), UPDATE (name) ON users TO editor;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select)
+          (column
+            (identifier))
+          (column
+            (identifier)))
+        (grant_privilege
+          (keyword_update)
+          (column
+            (identifier))))
+      (keyword_on)
+      (grant_objects
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant on all tables in schema
+================================================================================
+
+GRANT SELECT, REFERENCES ON ALL TABLES IN SCHEMA public, app TO readonly;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select))
+        (grant_privilege
+          (keyword_references)))
+      (keyword_on)
+      (grant_objects
+        (keyword_all)
+        (keyword_tables)
+        (keyword_in)
+        (keyword_schema)
+        (identifier)
+        (identifier))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant usage on schema to public with grant option
+================================================================================
+
+GRANT USAGE, CREATE ON SCHEMA app TO PUBLIC WITH GRANT OPTION;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_usage))
+        (grant_privilege
+          (keyword_create)))
+      (keyword_on)
+      (grant_objects
+        (keyword_schema)
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (keyword_public)
+      (keyword_with)
+      (keyword_grant)
+      (keyword_option))))
+
+================================================================================
+Grant role membership with admin option
+================================================================================
+
+GRANT admin, writer TO alice, GROUP devs WITH ADMIN OPTION;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (identifier)
+      (identifier)
+      (keyword_to)
+      (identifier)
+      (keyword_group)
+      (identifier)
+      (keyword_with)
+      (keyword_admin)
+      (keyword_option))))
+
+================================================================================
+Grant execute on a function
+================================================================================
+
+GRANT EXECUTE ON FUNCTION app.do_thing TO worker;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_execute)))
+      (keyword_on)
+      (grant_objects
+        (keyword_function)
+        (object_reference
+          (identifier)
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant granted by
+================================================================================
+
+GRANT SELECT ON t TO bob GRANTED BY CURRENT_USER;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select)))
+      (keyword_on)
+      (grant_objects
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier)
+      (keyword_granted)
+      (keyword_by)
+      (keyword_current_user))))
+
+================================================================================
+Grant on foreign data wrapper
+================================================================================
+
+GRANT USAGE ON FOREIGN DATA WRAPPER fdw TO alice;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_usage)))
+      (keyword_on)
+      (grant_objects
+        (keyword_foreign)
+        (keyword_data)
+        (keyword_wrapper)
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant on large object
+================================================================================
+
+GRANT SELECT, UPDATE ON LARGE OBJECT 1234, 5678 TO alice;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select))
+        (grant_privilege
+          (keyword_update)))
+      (keyword_on)
+      (grant_objects
+        (keyword_large)
+        (keyword_object)
+        (literal)
+        (literal))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant alter system on parameter
+================================================================================
+
+GRANT SET, ALTER SYSTEM ON PARAMETER work_mem TO dba;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_set))
+        (grant_privilege
+          (keyword_alter)
+          (keyword_system)))
+      (keyword_on)
+      (grant_objects
+        (keyword_parameter)
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Grant lowercase
+================================================================================
+
+grant select on names to "user";
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (grant
+      (keyword_grant)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select)))
+      (keyword_on)
+      (grant_objects
+        (object_reference
+          (identifier)))
+      (keyword_to)
+      (identifier))))
+
+================================================================================
+Revoke privilege on a table
+================================================================================
+
+REVOKE SELECT ON names FROM "user";
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (revoke
+      (keyword_revoke)
+      (grant_privileges
+        (grant_privilege
+          (keyword_select)))
+      (keyword_on)
+      (grant_objects
+        (object_reference
+          (identifier)))
+      (keyword_from)
+      (identifier))))
+
+================================================================================
+Revoke grant option for with cascade
+================================================================================
+
+REVOKE GRANT OPTION FOR ALL ON TABLE t FROM PUBLIC CASCADE;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (revoke
+      (keyword_revoke)
+      (keyword_grant)
+      (keyword_option)
+      (keyword_for)
+      (grant_privileges
+        (keyword_all))
+      (keyword_on)
+      (grant_objects
+        (keyword_table)
+        (object_reference
+          (identifier)))
+      (keyword_from)
+      (keyword_public)
+      (keyword_cascade))))
+
+================================================================================
+Revoke admin option for a role
+================================================================================
+
+REVOKE ADMIN OPTION FOR admin FROM alice RESTRICT;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (revoke
+      (keyword_revoke)
+      (keyword_admin)
+      (keyword_option)
+      (keyword_for)
+      (identifier)
+      (keyword_from)
+      (identifier)
+      (keyword_restrict))))
+
+================================================================================
+Revoke on all sequences in schema
+================================================================================
+
+REVOKE USAGE ON ALL SEQUENCES IN SCHEMA public FROM readonly;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (revoke
+      (keyword_revoke)
+      (grant_privileges
+        (grant_privilege
+          (keyword_usage)))
+      (keyword_on)
+      (grant_objects
+        (keyword_all)
+        (keyword_sequences)
+        (keyword_in)
+        (keyword_schema)
+        (identifier))
+      (keyword_from)
+      (identifier))))

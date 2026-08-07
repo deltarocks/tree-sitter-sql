@@ -15,6 +15,7 @@ import copy_rules from "./copy.js";
 import select_rules from "./select.js";
 import set_rules from "./set.js";
 import refresh_rules from "./refresh.js";
+import grant_rules from "./grant.js";
 
 export default {
 
@@ -81,6 +82,7 @@ export default {
     $._optimize_statement,
     $._merge_statement,
     $._refresh_statement,
+    $._grant_statement,
     $.comment_statement,
     $.set_statement,
     $.reset_statement,
@@ -93,6 +95,7 @@ export default {
   ...optimize_rules,
   ...merge_rules,
   ...refresh_rules,
+  ...grant_rules,
   ...comment_rules,
 
   _dml_write: $ => seq(

@@ -269,7 +269,7 @@ export default {
       $.keyword_group,
       $.keyword_user,
     ),
-    choice($.identifier, $.keyword_all),
+    choice(field('role', $.identifier), $.keyword_all),
     choice(
       $.rename_object,
       seq(optional($.keyword_with),repeat($._role_options)),
@@ -498,7 +498,7 @@ export default {
   change_ownership: $ => seq(
     $.keyword_owner,
     $.keyword_to,
-    $.identifier,
+    field('role', $.identifier),
   ),
 
 };

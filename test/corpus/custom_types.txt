@@ -429,3 +429,57 @@ FROM shipments
       (relation
         (object_reference
           (identifier))))))
+
+================================================================================
+Create domain
+================================================================================
+
+CREATE DOMAIN user_id AS INTEGER;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_domain
+      (keyword_create)
+      (keyword_domain)
+      (object_reference
+        (identifier))
+      (keyword_as)
+      (int
+        (keyword_int)))))
+
+================================================================================
+Create domain with constraints
+================================================================================
+
+CREATE DOMAIN us_postal_code TEXT
+  COLLATE "C"
+  DEFAULT '00000'
+  CONSTRAINT valid_code CHECK (VALUE ~ '^\d{5}$')
+  NOT NULL;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_domain
+      (keyword_create)
+      (keyword_domain)
+      (object_reference
+        (identifier))
+      (keyword_text)
+      (keyword_collate)
+      (identifier)
+      (keyword_default)
+      (literal)
+      (keyword_constraint)
+      (identifier)
+      (keyword_check)
+      (binary_expression
+        (field
+          (identifier))
+        (op_other)
+        (literal))
+      (keyword_not)
+      (keyword_null))))

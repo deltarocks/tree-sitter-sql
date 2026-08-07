@@ -14,6 +14,7 @@ export default {
       $.create_function,
       $.create_procedure,
       $.create_type,
+      $.create_domain,
       $.create_database,
       $.create_role,
       $.create_sequence,
@@ -358,11 +359,11 @@ export default {
       seq(
         optional($._if_not_exists),
         $.identifier,
-        optional(seq($.keyword_authorization, $.identifier)),
+        optional(seq($.keyword_authorization, field('role', $.identifier))),
       ),
       seq(
         $.keyword_authorization,
-        $.identifier,
+        field('role', $.identifier),
       ),
     ),
   )),
@@ -391,7 +392,7 @@ export default {
       $.keyword_role,
       $.keyword_group,
     ),
-    $.identifier,
+    field('role', $.identifier),
     optional($.keyword_with),
     repeat(
       choice(
@@ -430,7 +431,7 @@ export default {
       $.keyword_admin,
       $.keyword_user,
     ),
-    comma_list($.identifier, true),
+    comma_list(field('role', $.identifier), true),
   ),
 
   create_sequence: $ => seq(
@@ -560,6 +561,28 @@ export default {
             paren_list(
               $._with_settings
             ),
+          ),
+        ),
+      ),
+    ),
+  )),
+
+  create_domain: $ => prec.left(seq(
+    $.keyword_create,
+    $.keyword_domain,
+    $.object_reference,
+    optional($.keyword_as),
+    $._type,
+    repeat(
+      choice(
+        seq($.keyword_collate, $.identifier),
+        $._default_expression,
+        seq(
+          optional(seq($.keyword_constraint, $.identifier)),
+          choice(
+            $.keyword_null,
+            $._not_null,
+            seq($.keyword_check, wrapped_in_parenthesis($._expression)),
           ),
         ),
       ),

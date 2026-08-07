@@ -69,7 +69,7 @@ export default {
       $.keyword_user,
     ),
     optional($._if_exists),
-    $.identifier,
+    field('role', $.identifier),
   ),
 
   drop_type: $ => seq(

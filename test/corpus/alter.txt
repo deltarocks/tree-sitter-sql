@@ -530,7 +530,7 @@ ALTER TABLE my_table
       (change_ownership
         (keyword_owner)
         (keyword_to)
-        (identifier)))))
+        role: (identifier)))))
 
 ================================================================================
 Alter table and multiple
@@ -595,7 +595,7 @@ ALTER VIEW my_view
       (change_ownership
         (keyword_owner)
         (keyword_to)
-        (identifier)))))
+        role: (identifier)))))
 
 ================================================================================
 Alter view and rename
@@ -1887,7 +1887,7 @@ ALTER MATERIALIZED VIEW my_view OWNER TO someone_else;
       (change_ownership
         (keyword_owner)
         (keyword_to)
-        (identifier)))))
+        role: (identifier)))))
 
 ================================================================================
 Alter materialized view with schema qualification

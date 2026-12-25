@@ -3213,3 +3213,36 @@ SELECT * FROM `complex-database.schema_name.table_name`;
       (relation
         (object_reference
           name: (identifier))))))
+
+================================================================================
+SELECT DISTINCT ON
+================================================================================
+
+SELECT DISTINCT ON (a, lower(b)) *
+FROM my_table;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (select
+      (keyword_select)
+      (keyword_distinct)
+      (distinct_on
+        (keyword_on)
+        (field
+          name: (identifier))
+        (invocation
+          (object_reference
+            name: (identifier))
+          parameter: (term
+            value: (field
+              name: (identifier)))))
+      (select_expression
+        (term
+          value: (all_fields))))
+    (from
+      (keyword_from)
+      (relation
+        (object_reference
+          name: (identifier))))))

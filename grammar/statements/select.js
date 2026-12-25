@@ -65,9 +65,19 @@ export default {
   select: $ => seq(
     $.keyword_select,
     seq(
-      optional($.keyword_distinct),
+      optional(
+        seq(
+          $.keyword_distinct,
+          optional($.distinct_on),
+        ),
+      ),
       $.select_expression,
     ),
+  ),
+
+  distinct_on: $ => seq(
+    $.keyword_on,
+    paren_list($._expression, true),
   ),
 
   select_expression: $ => seq(
